@@ -82,7 +82,7 @@ func TestEmptyKeyIsRejected(t *testing.T) {
 	}
 }
 
-// Rule 2: "present with an empty value" is not the same as "missing".
+// "present with an empty value" is not the same as "missing".
 func TestEmptyValueIsStored(t *testing.T) {
 	m := New()
 	for _, empty := range [][]byte{nil, {}} {
@@ -99,7 +99,7 @@ func TestEmptyValueIsStored(t *testing.T) {
 	}
 }
 
-// Rule 3a: changing the caller's slice after Put must not change stored data.
+// changing the caller's slice after Put must not change stored data.
 func TestPutCopiesValue(t *testing.T) {
 	m := New()
 	buf := []byte("original")
@@ -111,7 +111,7 @@ func TestPutCopiesValue(t *testing.T) {
 	}
 }
 
-// Rule 3b: changing the slice returned by Get must not change stored data.
+// changing the slice returned by Get must not change stored data.
 func TestGetReturnsCopy(t *testing.T) {
 	m := New()
 	m.Put("k", []byte("original"))
@@ -159,8 +159,6 @@ func TestConcurrentAccess(t *testing.T) {
 }
 
 // Benchmarks: run with `go test -bench=. ./internal/kv`.
-// Record the numbers in your design note. You'll compare against them
-// once the WAL (1.2) and group commit (1.4) are in place.
 func BenchmarkPut(b *testing.B) {
 	m := New()
 	val := make([]byte, 100)

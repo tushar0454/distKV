@@ -1,20 +1,3 @@
-// Package kv is the state machine at the heart of distkv: an in-memory
-// key-value map.
-//
-// Everything else in the project (the write-ahead log, replication, Raft)
-// exists to feed this map the same sequence of changes on every node. If every
-// node starts empty and applies the same changes in the same order, every node
-// ends up with the same data.
-//
-// Rules this package must follow (the tests check every one):
-//
-//  1. Keys must be non-empty. An empty key returns ErrEmptyKey.
-//  2. An empty value is a real value: Put("k", nil) then Get("k") returns
-//     an empty, non-nil slice and ok == true. "Missing" and "empty" are different.
-//  3. The map never shares memory with callers. Put stores a copy of the value,
-//     and Get returns a copy. (Why? Go slices point to shared memory; see
-//     https://go.dev/blog/slices-intro)
-//  4. All methods are safe to call from many goroutines at once.
 package kv
 
 import (
